@@ -16,13 +16,13 @@
     "seed": "node seed-data.js"
   },
   "dependencies": {
-    "@strapi/plugin-cloud": "5.32.0",
-    "@strapi/plugin-users-permissions": "5.32.0",
-    "@strapi/strapi": "5.32.0",
+    "@strapi/plugin-cloud": "5.48.1",
+    "@strapi/plugin-users-permissions": "5.48.1",
+    "@strapi/strapi": "5.48.1",
     "better-sqlite3": "12.4.1",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
-    "react-router-dom": "^6.0.0",
+    "react-router-dom": "^6.30.4",
     "styled-components": "^6.0.0"
   },
   "devDependencies": {
@@ -30,6 +30,14 @@
     "@types/react": "^18",
     "@types/react-dom": "^18",
     "typescript": "^5"
+  },
+  "overrides": {
+    "@strapi/admin": "5.48.1",
+    "@strapi/data-transfer": "5.48.1",
+    "@strapi/types": "5.48.1",
+    "@strapi/database": "5.48.1",
+    "@strapi/permissions": "5.48.1",
+    "@strapi/utils": "5.48.1"
   },
   "engines": {
     "node": ">=20.0.0 <=24.x.x",
