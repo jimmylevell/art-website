@@ -4,6 +4,11 @@ const fs = require('fs');
 const path = require('path');
 
 const API_URL = 'http://localhost:1337/api';
+const ADMIN_URL = 'http://localhost:1337/admin';
+const ADMIN_CREDENTIALS = {
+  email: process.env.SEED_ADMIN_EMAIL,
+  password: process.env.SEED_ADMIN_PASSWORD,
+};
 
 // Sample art pieces data
 const artPieces = [
@@ -74,6 +79,12 @@ function createPlaceholderImage(name, colorIndex) {
 }
 
 async function seedData() {
+  if (!ADMIN_CREDENTIALS.email || !ADMIN_CREDENTIALS.password) {
+    console.error('Set SEED_ADMIN_EMAIL and SEED_ADMIN_PASSWORD to the credentials of an existing admin user.');
+    process.exitCode = 1;
+    return;
+  }
+
   console.log('Starting to seed data...');
 
   // Authenticate as admin to get JWT token

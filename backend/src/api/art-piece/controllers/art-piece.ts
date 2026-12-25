@@ -4,7 +4,7 @@
 
 import { factories } from '@strapi/strapi';
 
-export default factories.createCoreController('api::art-piece.art-piece', ({ strapi }) => ({
+export default factories.createCoreController('api::art-piece.art-piece', () => ({
     async find(ctx) {
         // Ensure category is populated
         ctx.query = {

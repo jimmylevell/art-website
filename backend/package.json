@@ -8,6 +8,8 @@
     "console": "strapi console",
     "deploy": "strapi deploy",
     "dev": "strapi develop",
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "tsc --noEmit",
     "develop": "strapi develop",
     "start": "strapi start",
     "strapi": "strapi",
@@ -26,10 +28,14 @@
     "styled-components": "^6.0.0"
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
-    "typescript": "^5"
+    "eslint": "^9.39.5",
+    "globals": "^16.5.0",
+    "typescript": "^5",
+    "typescript-eslint": "^8.77.0"
   },
   "overrides": {
     "@strapi/admin": "5.48.1",

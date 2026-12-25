@@ -2,6 +2,8 @@
 
 A full-stack web application for showcasing art pieces, built with React frontend and Strapi backend.
 
+It is also a starter project for agentic engineering: AI agents can plan, code and review here, inside guardrails that keep people in control. See [the agentic engineering guide](docs/agentic-engineering.md) for the setup and how it works.
+
 ## Features
 
 - Display art pieces with images, descriptions, and categories
@@ -28,7 +30,7 @@ A full-stack web application for showcasing art pieces, built with React fronten
 
 ## Prerequisites
 
-- Node.js (v20 or higher)
+- Node.js 24 (see `.nvmrc`)
 - npm (v6 or higher)
 
 ## Installation
@@ -135,6 +137,8 @@ art-website/
   - `npm run develop` - Start in development mode
   - `npm run start` - Start in production mode
   - `npm run build` - Build admin panel
+  - `npm run lint` - Run ESLint
+  - `npm run typecheck` - Check TypeScript types
 
 ### Frontend
 - Development server: `http://localhost:5173`
@@ -142,6 +146,8 @@ art-website/
   - `npm run dev` - Start development server
   - `npm run build` - Build for production
   - `npm run preview` - Preview production build
+  - `npm run lint` - Run ESLint
+  - `npm run typecheck` - Check TypeScript types
 
 ## API Endpoints
 

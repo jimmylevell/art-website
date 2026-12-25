@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      {
+        "type": "command",
+        "bash": "node .github/hooks/scripts/block-high-risk-command.cjs",
+        "powershell": "node .github/hooks/scripts/block-high-risk-command.cjs",
+        "timeoutSec": 10
+      }
+    ]
+  }
+}
