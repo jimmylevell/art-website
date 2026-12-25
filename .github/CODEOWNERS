@@ -1,7 +1,21 @@
+# GitHub requests a review from the owner of every changed file.
 # The last matching pattern wins, so the default comes first.
+# In a team, replace the owner per section, for example with @your-org/platform.
+
+# Default
 * @jimmylevell
 
-# High-risk paths: governance, agent guardrails and backend configuration
+# Guardrails: workflows, agents, hooks, rulesets and this file
 /.github/ @jimmylevell
+/AGENTS.md @jimmylevell
+
+# Data and access: content types, API routes, configuration, migrations
 /backend/config/ @jimmylevell
 /backend/database/ @jimmylevell
+/backend/src/api/ @jimmylevell
+
+# Dependencies
+/backend/package.json @jimmylevell
+/backend/package-lock.json @jimmylevell
+/frontend/package.json @jimmylevell
+/frontend/package-lock.json @jimmylevell
