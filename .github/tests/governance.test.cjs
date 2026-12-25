@@ -74,6 +74,35 @@ test('the review team only delegates to existing read-only agents', () => {
   }
 });
 
+test('every agent has only the tools its role needs', () => {
+  const readOnly = ['read', 'search'];
+  const expected = {
+    orchestrator: ['read', 'search', 'agent'],
+    planner: readOnly,
+    designer: ['read', 'edit', 'search'],
+    coder: ['read', 'edit', 'search', 'execute'],
+    'correctness-reviewer': readOnly,
+    'security-reviewer': readOnly,
+    'accessibility-reviewer': readOnly,
+  };
+  const dir = path.join(__dirname, '../agents');
+  const files = fs.readdirSync(dir).map((file) => file.replace('.agent.md', ''));
+  assert.deepEqual(files.sort(), Object.keys(expected).sort());
+  for (const [name, tools] of Object.entries(expected)) {
+    const text = fs.readFileSync(path.join(dir, `${name}.agent.md`), 'utf8');
+    assert.match(text, new RegExp(`^name: ${name}\\r?$`, 'm'));
+    assert.deepEqual(JSON.parse(text.match(/^tools: (.+?)\r?$/m)[1]), tools, name);
+  }
+});
+
+test('the orchestrator only delegates to existing agents', () => {
+  const dir = path.join(__dirname, '../agents');
+  const text = fs.readFileSync(path.join(dir, 'orchestrator.agent.md'), 'utf8');
+  const names = [...text.matchAll(/^\| `([\w-]+)` \|/gm)].map(([, name]) => name);
+  assert.equal(names.length, 6);
+  for (const name of names) assert.ok(fs.existsSync(path.join(dir, `${name}.agent.md`)), name);
+});
+
 test('every path in CODEOWNERS exists and has an owner', () => {
   const lines = fs.readFileSync(path.join(__dirname, '../CODEOWNERS'), 'utf8').split(/\r?\n/);
   for (const line of lines.filter((l) => l && !l.startsWith('#'))) {

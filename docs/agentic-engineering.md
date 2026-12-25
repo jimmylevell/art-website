@@ -32,9 +32,50 @@ The bypass exists for people working alone. GitHub does not let you approve your
 
 Your own machine is the least isolated context. Use the cloud agent or a container for work you do not want to supervise.
 
+## Example: a multi-agent build team
+
+The build team makes a change while you stay in the conversation. An orchestrator delegates to specialists, and each one has only the tools its job needs.
+
+```mermaid
+flowchart LR
+  Y[Your request] --> O[orchestrator]
+  O --> P[planner]
+  P --> A{You approve the plan}
+  A --> D[designer]
+  A --> C[coder]
+  D --> K[Checks and reviewers]
+  C --> K
+  K -->|confirmed findings| O
+  K --> R[You commit and open a pull request]
+```
+
+| Agent | Can edit | Can run commands |
+| --- | --- | --- |
+| `orchestrator` | No | No |
+| `planner` | No | No |
+| `designer` | Yes | No |
+| `coder` | Yes | Yes |
+| The three reviewers | No | No |
+
+To use it, create a branch and start [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli) with `copilot` in the repository folder. Run `/agent`, choose **orchestrator** and describe what you want:
+
+```text
+Add a search box to the home page that filters the collections by name.
+Show a friendly message when nothing matches.
+```
+
+- **Approve the plan before anything is built.** The orchestrator stops and waits for you.
+- **One owner per file.** Agents only work in parallel when their files do not overlap.
+- **Keep the permission prompts on.** Do not use `--allow-all` on your own machine; it removes your chance to stop a command.
+- **Models:** the agents use the model you selected. To give one its own, add a `model:` line to its file.
+
+For a small fix, choose `coder` directly. The team is worth its cost when a change needs design and code, or touches both frontend and backend.
+
+The roles are adapted from the GitHub Skills course [Build your AI dream team](https://github.com/skills/agent-orchestration-build-your-ai-dream-team).
+
 ## Example: a multi-agent review team
 
-Several agents only pay off when the work splits into independent parts. A pull request review does: each specialist needs different knowledge, and separate opinions catch more than one long prompt.
+The build team works with you; the review team works on its own, on a pull request. Several agents only pay off when the work splits into independent parts. A pull request review does: each specialist needs different knowledge, and separate opinions catch more than one long prompt.
 
 ```mermaid
 flowchart LR
@@ -81,7 +122,8 @@ This project has no deployment yet. When you add one, run it in a [GitHub enviro
 | Part | File | Purpose |
 | --- | --- | --- |
 | Instructions | `AGENTS.md` | Project facts and boundaries for coding agents |
-| Custom agents | `.github/agents/` | Reviewers for security, correctness and accessibility that can read and search, but not edit or run commands |
+| Build team | `.github/agents/` | Orchestrator, planner, designer and coder for making a change |
+| Reviewers | `.github/agents/` | Security, correctness and accessibility reviewers that can read and search, but not edit or run commands |
 | Issue planner | `.github/workflows/issue-planner.md` | Comments a draft plan when someone with write access opens an issue |
 | Security review | `.github/workflows/security-review.md` | Runs the reviewer on demand and reports in an issue |
 | Review team | `.github/workflows/review-team.md` | Multi-agent review when someone adds the label `agent-review` |
@@ -112,7 +154,7 @@ node --test .github/tests/governance.test.cjs
 ## Try it
 
 1. Open an issue such as "Add a search box to the gallery". The planner comments a draft plan.
-2. Create a branch, or assign the issue to Copilot.
+2. Create a branch and give the issue to the `orchestrator`, or assign it to Copilot.
 3. Open a pull request with an empty plan and watch the Plan Gate fail. Fill it in and it passes.
 4. Add the label `agent-review` to the pull request and wait for the combined review.
 5. Run the security review with `gh aw run security-review`.
@@ -122,4 +164,5 @@ node --test .github/tests/governance.test.cjs
 - [Pull request governance controls](https://learn.microsoft.com/en-us/training/modules/design-agent-architecture-integration/5-pull-request-governance-controls) (Microsoft Learn)
 - [Execution context boundaries](https://learn.microsoft.com/en-us/training/modules/agent-tooling-mcp-execution-environments/4-execution-context-boundaries) (Microsoft Learn)
 - [Agent execution limits and protections](https://learn.microsoft.com/en-us/training/modules/agent-tooling-mcp-execution-environments/5-agent-execution-limits-protections) (Microsoft Learn)
+- [Agent orchestration: build your AI dream team](https://github.com/skills/agent-orchestration-build-your-ai-dream-team) (GitHub Skills)
 - [GitHub Agentic Workflows](https://github.github.com/gh-aw/)
