@@ -63,6 +63,26 @@ test('hook speaks the Copilot protocol and fails closed', () => {
   assert.notEqual(call('not json').status, 0);
 });
 
+test('the review team only delegates to existing read-only agents', () => {
+  const read = (file) => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+  const names = [...read('workflows/review-team.md').matchAll(/^\| `([\w-]+)` \|/gm)].map(([, name]) => name);
+  assert.equal(names.length, 3);
+  for (const name of names) {
+    const agent = read(`agents/${name}.agent.md`);
+    assert.match(agent, new RegExp(`^name: ${name}\r?$`, 'm'));
+    assert.match(agent, /^tools: \["read", "search"\]\r?$/m, name);
+  }
+});
+
+test('every path in CODEOWNERS exists and has an owner', () => {
+  const lines = fs.readFileSync(path.join(__dirname, '../CODEOWNERS'), 'utf8').split(/\r?\n/);
+  for (const line of lines.filter((l) => l && !l.startsWith('#'))) {
+    const [pattern, ...owners] = line.split(/\s+/);
+    assert.ok(owners.length > 0 && owners.every((owner) => owner.startsWith('@')), line);
+    if (pattern !== '*') assert.ok(fs.existsSync(path.join(__dirname, '../..', pattern)), pattern);
+  }
+});
+
 test('every job in a hand-written workflow has a timeout', () => {
   const dir = path.join(__dirname, '../workflows');
   for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.yml') && !f.endsWith('.lock.yml'))) {
