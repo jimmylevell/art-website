@@ -1,0 +1,17 @@
+node_modules
+dist
+build
+.strapi
+.strapi-updater.json
+.cache
+.tmp
+data
+.env
+.env.*
+*.log
+public/uploads/*
+!public/uploads/.gitkeep
+temp-image-*
+Dockerfile
+.dockerignore
+README.md
