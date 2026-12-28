@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import {
     fetchCategoryBySlug,
     fetchArtPiecesByCategory,
@@ -7,11 +7,14 @@ import {
     ArtPiece as ArtPieceType,
     getImageUrl
 } from '../services/api';
+import { wallFor } from '../walls';
 import ArtPiece from './ArtPiece';
+import Frond from './Frond';
+import Notice from './Notice';
+import Page from './Page';
 
 const CategoryView = () => {
     const { slug } = useParams<{ slug: string }>();
-    const navigate = useNavigate();
     const [category, setCategory] = useState<Category | null>(null);
     const [artPieces, setArtPieces] = useState<ArtPieceType[]>([]);
     const [loading, setLoading] = useState(true);
@@ -36,10 +39,8 @@ const CategoryView = () => {
                 }
 
                 setCategory(categoryData);
-                console.log('Category loaded:', categoryData);
 
                 const categoryDocId = categoryData.documentId || String(categoryData.id);
-                console.log('Using category ID:', categoryDocId);
 
                 const artPiecesResponse = await fetchArtPiecesByCategory(categoryDocId);
                 setArtPieces(artPiecesResponse.data);
@@ -55,105 +56,46 @@ const CategoryView = () => {
         loadCategoryData();
     }, [slug]);
 
-    if (loading) {
-        return (
-            <div className="min-h-screen flex items-center justify-center bg-white">
-                <div className="text-center">
-                    <div className="animate-spin rounded-full h-12 w-12 border border-neutral-300 border-t-neutral-800 mx-auto mb-4"></div>
-                    <p className="text-sm uppercase tracking-widest text-neutral-400 font-medium">Loading...</p>
-                </div>
-            </div>
-        );
-    }
+    if (loading) return <Notice loading>Opening the room…</Notice>;
+    if (error || !category) return <Notice>{error || 'Category not found'}</Notice>;
 
-    if (error || !category) {
-        return (
-            <div className="min-h-screen flex items-center justify-center bg-white px-4">
-                <div className="text-center space-y-6">
-                    <p className="text-neutral-500">{error || 'Category not found'}</p>
-                    <button
-                        onClick={() => navigate('/')}
-                        className="text-sm uppercase tracking-wider text-neutral-800 hover:text-neutral-500 transition-colors font-medium"
-                    >
-                        Return to Gallery
-                    </button>
-                </div>
-            </div>
-        );
-    }
-
+    const wall = wallFor(category.slug);
     const titleImageUrl = getImageUrl(category.titleImage);
 
     return (
-        <div className="min-h-screen bg-white">
-            {/* Navigation Header */}
-            <nav className="border-b border-neutral-200 py-6 px-6">
-                <div className="max-w-7xl mx-auto">
-                    <button
-                        onClick={() => navigate('/')}
-                        className="flex items-center gap-2 text-neutral-800 hover:text-neutral-500 transition-colors group"
-                    >
-                        <svg className="w-5 h-5 transition-transform group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 19l-7-7 7-7" />
-                        </svg>
-                        <span className="text-sm uppercase tracking-wider font-medium">Back</span>
-                    </button>
-                </div>
-            </nav>
-
-            {/* Category Header */}
-            <header className="py-16 px-6 border-b border-neutral-200">
-                <div className="max-w-7xl mx-auto">
-                    <div className="max-w-3xl">
-                        <h1 className="text-5xl md:text-6xl font-light tracking-tight text-neutral-900 mb-4">
-                            {category.name}
-                        </h1>
+        <Page title={category.name} wall={wall}>
+            <section className="relative overflow-hidden">
+                <Frond color={wall.paper} className="absolute -bottom-20 -right-8 h-full rotate-12 max-md:hidden" />
+                <div className="relative mx-auto grid w-full max-w-7xl items-end gap-10 px-5 pb-16 pt-8 sm:px-8 md:grid-cols-[1.4fr_1fr]">
+                    <div>
+                        <h1 className="display text-[clamp(3rem,10vw,8.5rem)]">{category.name}</h1>
                         {category.description && (
-                            <p className="text-lg text-neutral-500 font-light leading-relaxed">
-                                {category.description}
-                            </p>
+                            <p className="mt-8 max-w-xl text-xl leading-relaxed">{category.description}</p>
                         )}
+                        <p className="mt-6 text-lg font-extrabold">
+                            {artPieces.length} {artPieces.length === 1 ? 'artwork' : 'artworks'}
+                        </p>
                     </div>
+                    {titleImageUrl && (
+                        <img src={titleImageUrl} alt="" className="framed max-h-[50vh] justify-self-start md:justify-self-center" />
+                    )}
                 </div>
-            </header>
+            </section>
 
-            <main className="max-w-7xl mx-auto px-6 py-16">
-                {titleImageUrl && (
-                    <div className="mb-16 bg-neutral-100 aspect-[21/9] overflow-hidden">
-                        <img
-                            src={titleImageUrl}
-                            alt={category.name}
-                            className="w-full h-full object-cover"
-                        />
-                    </div>
-                )}
-
+            <section className="mx-auto w-full max-w-7xl px-5 pb-24 pt-8 sm:px-8">
                 {artPieces.length === 0 ? (
-                    <div className="text-center py-20">
-                        <p className="text-neutral-400 text-sm uppercase tracking-widest">No artworks available</p>
-                    </div>
+                    <p className="text-xl font-semibold">Nothing hangs here yet.</p>
                 ) : (
-                    <>
-                        <div className="mb-12">
-                            <p className="text-sm uppercase tracking-widest text-neutral-400 font-medium">
-                                {artPieces.length} {artPieces.length === 1 ? 'Artwork' : 'Artworks'}
-                            </p>
-                        </div>
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
-                            {artPieces.map((piece, index) => (
-                                <div
-                                    key={piece.id}
-                                    className="fade-in-up"
-                                    style={{ animationDelay: `${index * 0.1}s` }}
-                                >
-                                    <ArtPiece piece={piece} />
-                                </div>
-                            ))}
-                        </div>
-                    </>
+                    <div className="gap-10 sm:columns-2 lg:columns-3">
+                        {artPieces.map((piece) => (
+                            <div key={piece.id} className="reveal mb-14 break-inside-avoid pt-2">
+                                <ArtPiece piece={piece} />
+                            </div>
+                        ))}
+                    </div>
                 )}
-            </main>
-        </div>
+            </section>
+        </Page>
     );
 };
 

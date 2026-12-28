@@ -20,6 +20,9 @@ export default {
    * run jobs, or perform some special logic.
    */
   async bootstrap({ strapi }: { strapi: Core.Strapi }) {
+    // The placeholder art is for development only
+    if (process.env.NODE_ENV === 'production') return;
+
     // Seed data on bootstrap if the collection has fewer than 10 items
     const count = await strapi.documents('api::art-piece.art-piece').count({});
 

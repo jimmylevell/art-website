@@ -160,7 +160,24 @@ const flattenArtPieces = (categories: Category[]): ArtPiece[] =>
     }));
   });
 
-export const getImageUrl = (image?: ArtPieceImage): string | null => {
+export interface SiteSettings {
+  heroImage?: ArtPieceImage | null;
+  portrait?: ArtPieceImage | null;
+  email?: string | null;
+  phone?: string | null;
+  address?: string | null;
+  instagram?: string | null;
+}
+
+/** Strapi answers 404 until the settings are saved for the first time. */
+export const fetchSiteSettings = async (): Promise<SiteSettings> => {
+  const response = await axios.get<{ data: SiteSettings | null }>(`${API_URL}/site-setting?populate=*`, {
+    validateStatus: (status) => status === 200 || status === 404,
+  });
+  return response.data.data ?? {};
+};
+
+export const getImageUrl = (image?: ArtPieceImage | null): string | null => {
   if (!image) return null;
 
   const imageUrl = image.url || image.formats?.medium?.url;

@@ -149,6 +149,10 @@ art-website/
   - `npm run lint` - Run ESLint
   - `npm run typecheck` - Check TypeScript types
 
+## Deployment
+
+Merging to `main` deploys to Docker Swarm. See [docs/deployment.md](docs/deployment.md).
+
 ## API Endpoints
 
 - `GET /api/art-pieces` - Get all art pieces

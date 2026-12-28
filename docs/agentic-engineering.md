@@ -10,7 +10,7 @@ This repository shows how to let AI agents help with a real project while people
 2. In `.github/CODEOWNERS`, replace the owner with yourself or your team.
 3. Import both files in `.github/rulesets/` under **Settings → Rules → Rulesets → New ruleset → Import a ruleset**. Without them, nothing blocks a merge.
 4. For the agentic workflows, create a fine-grained token with only the account permission **Copilot Requests: Read**. Store it with `gh secret set COPILOT_GITHUB_TOKEN`. This needs a Copilot plan.
-5. Under **Settings → Actions → General**, allow only actions created by GitHub. This repository needs no others.
+5. Under **Settings → Actions → General**, allow only actions created by GitHub, plus `docker/*` and `wshihadeh/docker-deployment-action@*` for the deployment.
 6. Create the label that starts the review team: `gh label create agent-review --description "Start the multi-agent review"`.
 7. Optional: turn on the Copilot cloud agent for the repository in your Copilot settings.
 
@@ -115,7 +115,7 @@ Use a single agent when steps depend on each other, as in the issue planner. Mor
 | How do I undo a change? | Before merging, close the pull request. After merging, use **Revert** on it. Undo database changes separately. |
 | Where is the record? | Workflow logs, commits, and the plan and discussion in the pull request. |
 
-This project has no deployment yet. When you add one, run it in a [GitHub environment](https://docs.github.com/en/actions/concepts/workflows-and-actions/deployment-environments) with required reviewers, and keep its secrets in that environment.
+The deployment runs in the [GitHub environment](https://docs.github.com/en/actions/concepts/workflows-and-actions/deployment-environments) `production`, which keeps its secrets. Add required reviewers there to approve each deployment. See [deployment.md](deployment.md).
 
 ## What each part does
 
