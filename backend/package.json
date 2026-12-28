@@ -43,7 +43,8 @@
     "@strapi/types": "5.68.0",
     "@strapi/database": "5.68.0",
     "@strapi/permissions": "5.68.0",
-    "@strapi/utils": "5.68.0"
+    "@strapi/utils": "5.68.0",
+    "ws": "^8.23.4"
   },
   "engines": {
     "node": ">=22.0.0 <=24.x.x",
