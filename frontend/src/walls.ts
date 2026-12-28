@@ -7,14 +7,17 @@ export interface Wall {
   paper: string;
 }
 
-const WALLS: Wall[] = [
-  { wall: '#2438c9', ink: '#ffffff', paper: '#ff9ecb' },
-  { wall: '#ffc533', ink: '#15152e', paper: '#2438c9' },
-  { wall: '#0b6b54', ink: '#ffffff', paper: '#ffc533' },
-  { wall: '#ff6a4d', ink: '#15152e', paper: '#5b1e5e' },
-  { wall: '#5b1e5e', ink: '#ffffff', paper: '#ff6a4d' },
-  { wall: '#ff9ecb', ink: '#15152e', paper: '#0b6b54' },
-];
+export const COBALT: Wall = { wall: '#2438c9', ink: '#ffffff', paper: '#ff9ecb' };
+export const YOLK: Wall = { wall: '#ffc533', ink: '#15152e', paper: '#2438c9' };
+export const EMERALD: Wall = { wall: '#0b6b54', ink: '#ffffff', paper: '#ffc533' };
+export const CORAL: Wall = { wall: '#ff6a4d', ink: '#15152e', paper: '#5b1e5e' };
+export const PLUM: Wall = { wall: '#5b1e5e', ink: '#ffffff', paper: '#ff6a4d' };
+export const ROSE: Wall = { wall: '#ff9ecb', ink: '#15152e', paper: '#0b6b54' };
+
+/** Neutral background for pages without a colour of their own */
+export const PAPER: Wall = { wall: '#f3f5f8', ink: '#15152e', paper: '#2438c9' };
+
+const WALLS = [COBALT, YOLK, EMERALD, CORAL, PLUM, ROSE];
 
 /** Every collection keeps the same wall colour on all pages, derived from its slug. */
 export const wallFor = (slug = ''): Wall => {

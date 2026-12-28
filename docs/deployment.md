@@ -31,7 +31,10 @@ After the first deployment, do this right away, because the first visitor of the
 
 1. Open https://api.art.app.levell.ch/admin and create the admin account.
 2. Under **Settings → Users & Permissions → Roles → Public**, allow `find` and `findOne` for **Category** and **Art-piece**.
-3. Add categories and art pieces, and publish them.
+3. Under **Content Manager → Site Settings**, upload the title image and the portrait, and enter the contact details. Without a title image, the home page shows a drawn eye.
+4. Add the themes of the paintings as categories, then the art pieces, and publish them. The themes appear in the menu below **Gallery**.
+
+The texts of the home, biography and vision pages are in `frontend/src/content.ts`.
 
 ## Data
 

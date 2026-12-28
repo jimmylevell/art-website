@@ -45,13 +45,6 @@ const ArtworkDetail = () => {
     <Page
       title={title}
       wall={wallFor(piece.category?.slug)}
-      aside={
-        piece.category && (
-          <Link to={`/category/${piece.category.slug}`} className="cut-link font-semibold">
-            Back to {piece.category.name}
-          </Link>
-        )
-      }
     >
       <div className="mx-auto grid w-full max-w-7xl flex-1 items-center gap-10 px-5 pb-16 pt-4 sm:px-8 lg:grid-cols-[1.8fr_1fr] lg:gap-16">
         {imageUrl && (
@@ -63,7 +56,13 @@ const ArtworkDetail = () => {
         {/* The label next to the artwork */}
         <div className="bg-white p-8 text-[#15152e]">
           <h1 className="text-4xl font-extrabold leading-none tracking-tight">{title}</h1>
-          {piece.category && <p className="mt-3 font-semibold">{piece.category.name}</p>}
+          {piece.category && (
+            <p className="mt-3 font-semibold">
+              <Link to={`/category/${piece.category.slug}`} className="cut-link cut-link-active">
+                More from {piece.category.name}
+              </Link>
+            </p>
+          )}
           <p className="mt-6 whitespace-pre-wrap leading-relaxed">{piece.description}</p>
           {piece.createdAt && (
             <p className="mt-6 text-sm">
